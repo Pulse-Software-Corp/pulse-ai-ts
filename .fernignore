@@ -4,3 +4,4 @@ LICENSE
 SECURITY.md
 CONTRIBUTING.md
 .github/workflows/ci.yml
+CHANGELOG.md
