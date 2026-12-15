@@ -47,7 +47,7 @@ Each endpoint is a group on the client, and every group has the same four calls.
 | `client.parse.getResult({ parseId })` | `GET /parse/{parse_id}/result` |
 | `client.parse.cancel({ parseId })` | `DELETE /parse/{parse_id}` |
 
-`classify`, `extract`, `split`, `tables`, `charts`, `pipeline` and `parse.batch` work the same way. Saved configs are in `client.<endpoint>.configs`, such as `client.extract.configs`. Webhooks are in `client.webhook`, usage is `client.usage.get()`, and organization settings are in `client.settings.org`.
+`classify`, `extract`, `split`, `tables`, `charts`, `pipeline` and `parse.batch` work the same way. Saved configs are in `client.<endpoint>.configs`, such as `client.extract.configs`. Webhooks are in `client.webhook`, evals are in `client.eval`, usage is `client.usage.get()`, and organization settings are in `client.settings.org`.
 
 Extract, Split, Tables and Charts read a completed parse by its `parseId`:
 
@@ -68,6 +68,48 @@ const { extractId } = await client.extract.run({
 const { extraction } = await client.extract.getResult({ extractId });
 console.log(extraction.enriched);
 ```
+
+### Evals
+
+An [eval](https://docs.runpulse.com/v2/evals) scores a config on your own documents. Create a dataset, create an eval on it, start a run with a config, then read the scores. Evals need version 2.1.0 or later.
+
+```ts
+const dataset = await client.eval.dataset.createParse({
+  name: "Invoices",
+  documents: [
+    {
+      fileUrl: "https://example.com/invoice-1.pdf",
+      groundTruthUrl: "https://example.com/invoice-1.json",
+    },
+    { fileUrl: "https://example.com/invoice-2.pdf" },
+  ],
+});
+
+const evaluation = await client.eval.createParse({
+  name: "Invoices, words first",
+  datasetId: dataset.datasetId,
+  weights: { words: 40, layout: 30, tables: 30 },
+});
+
+const { runId } = await client.eval.run.runParse({
+  name: "ultra-2",
+  evalId: evaluation.evalId,
+  config: { model: "ultra-2" },
+});
+
+let status = await client.eval.run.getParse({ runId });
+while (status.status === "processing") {
+  await new Promise((resolve) => setTimeout(resolve, 10_000));
+  status = await client.eval.run.getParse({ runId });
+}
+
+if (status.status === "completed") {
+  const result = await client.eval.run.getParseResult({ runId });
+  console.log(result.overall, result.scores);
+}
+```
+
+Extract evals have the same calls, ending in `Extract`, such as `client.eval.run.runExtract({ ... })`. `client.eval.list()` and `client.eval.dataset.list()` list both kinds. Creating an eval beyond your plan's limit throws `PaymentRequiredError`. The second document above has no ground truth, so Pulse makes one, which [uses credits](https://docs.runpulse.com/v2/pricing#eval-runs).
 
 ### Async jobs
 
