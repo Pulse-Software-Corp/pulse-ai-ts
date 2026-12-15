@@ -4,6 +4,7 @@ import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { ParseConfig } from "./ParseConfig.js";
+import { ParseConfigResponseCreatedBy } from "./ParseConfigResponseCreatedBy.js";
 
 export const ParseConfigResponse: core.serialization.ObjectSchema<
     serializers.ParseConfigResponse.Raw,
@@ -14,6 +15,8 @@ export const ParseConfigResponse: core.serialization.ObjectSchema<
     config: ParseConfig,
     createdAt: core.serialization.property("created_at", core.serialization.string()),
     updatedAt: core.serialization.property("updated_at", core.serialization.string()),
+    createdBy: core.serialization.property("created_by", ParseConfigResponseCreatedBy.optional()),
+    etag: core.serialization.string(),
 });
 
 export declare namespace ParseConfigResponse {
@@ -23,5 +26,7 @@ export declare namespace ParseConfigResponse {
         config: ParseConfig.Raw;
         created_at: string;
         updated_at: string;
+        created_by?: ParseConfigResponseCreatedBy.Raw | null;
+        etag: string;
     }
 }

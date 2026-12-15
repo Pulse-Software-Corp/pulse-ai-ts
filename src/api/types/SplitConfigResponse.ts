@@ -8,4 +8,8 @@ export interface SplitConfigResponse {
     config: Pulse.SplitConfig;
     createdAt: string;
     updatedAt: string;
+    /** Who saved the config: a member, or an API key and its member. */
+    createdBy?: Pulse.SplitConfigResponseCreatedBy;
+    /** This version of the config, sent as `If-Match` to change it. */
+    etag: string;
 }

@@ -17,6 +17,8 @@ describe("ConfigsClient", () => {
                     config: { input_schema: { key: "value" } },
                     created_at: "created_at",
                     updated_at: "updated_at",
+                    created_by: { type: "api_key", api_key_id: "api_key_id" },
+                    etag: "etag",
                 },
             ],
         };
@@ -36,6 +38,11 @@ describe("ConfigsClient", () => {
                     },
                     createdAt: "created_at",
                     updatedAt: "updated_at",
+                    createdBy: {
+                        type: "api_key",
+                        apiKeyId: "api_key_id",
+                    },
+                    etag: "etag",
                 },
             ],
         });
@@ -136,6 +143,8 @@ describe("ConfigsClient", () => {
             },
             created_at: "created_at",
             updated_at: "updated_at",
+            created_by: { type: "api_key", api_key_id: "api_key_id", member_id: "member_id" },
+            etag: "etag",
         };
 
         server
@@ -170,6 +179,12 @@ describe("ConfigsClient", () => {
             },
             createdAt: "created_at",
             updatedAt: "updated_at",
+            createdBy: {
+                type: "api_key",
+                apiKeyId: "api_key_id",
+                memberId: "member_id",
+            },
+            etag: "etag",
         });
     });
 
@@ -488,6 +503,8 @@ describe("ConfigsClient", () => {
             },
             created_at: "created_at",
             updated_at: "updated_at",
+            created_by: { type: "api_key", api_key_id: "api_key_id", member_id: "member_id" },
+            etag: "etag",
         };
 
         server
@@ -516,6 +533,12 @@ describe("ConfigsClient", () => {
             },
             createdAt: "created_at",
             updatedAt: "updated_at",
+            createdBy: {
+                type: "api_key",
+                apiKeyId: "api_key_id",
+                memberId: "member_id",
+            },
+            etag: "etag",
         });
     });
 
@@ -762,6 +785,27 @@ describe("ConfigsClient", () => {
             .mockEndpoint()
             .delete("/extract/configs/config_id")
             .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.extract.configs.delete({
+                configId: "config_id",
+            });
+        }).rejects.toThrow(Pulse.ConflictError);
+    });
+
+    test("delete (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { type: "type", title: "title", status: 1, code: "code", retryable: true };
+
+        server
+            .mockEndpoint()
+            .delete("/extract/configs/config_id")
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -773,7 +817,7 @@ describe("ConfigsClient", () => {
         }).rejects.toThrow(Pulse.InternalServerError);
     });
 
-    test("delete (7)", async () => {
+    test("delete (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
 
@@ -811,6 +855,8 @@ describe("ConfigsClient", () => {
             },
             created_at: "created_at",
             updated_at: "updated_at",
+            created_by: { type: "api_key", api_key_id: "api_key_id", member_id: "member_id" },
+            etag: "etag",
         };
 
         server
@@ -840,6 +886,12 @@ describe("ConfigsClient", () => {
             },
             createdAt: "created_at",
             updatedAt: "updated_at",
+            createdBy: {
+                type: "api_key",
+                apiKeyId: "api_key_id",
+                memberId: "member_id",
+            },
+            etag: "etag",
         });
     });
 
@@ -942,6 +994,28 @@ describe("ConfigsClient", () => {
             .patch("/extract/configs/config_id")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.extract.configs.update({
+                configId: "config_id",
+            });
+        }).rejects.toThrow(Pulse.ConflictError);
+    });
+
+    test("update (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { type: "type", title: "title", status: 1, code: "code", retryable: true };
+
+        server
+            .mockEndpoint()
+            .patch("/extract/configs/config_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -953,7 +1027,7 @@ describe("ConfigsClient", () => {
         }).rejects.toThrow(Pulse.InternalServerError);
     });
 
-    test("update (7)", async () => {
+    test("update (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
         const rawRequestBody = {};

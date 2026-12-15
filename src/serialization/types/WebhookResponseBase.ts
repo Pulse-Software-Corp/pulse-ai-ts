@@ -3,8 +3,8 @@
 import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { WebhookEventName } from "./WebhookEventName.js";
 import { WebhookResponseBaseDisabledReason } from "./WebhookResponseBaseDisabledReason.js";
-import { WebhookResponseBaseEventsItem } from "./WebhookResponseBaseEventsItem.js";
 
 export const WebhookResponseBase: core.serialization.ObjectSchema<
     serializers.WebhookResponseBase.Raw,
@@ -12,7 +12,7 @@ export const WebhookResponseBase: core.serialization.ObjectSchema<
 > = core.serialization.object({
     webhookId: core.serialization.property("webhook_id", core.serialization.string()),
     url: core.serialization.string(),
-    events: core.serialization.list(WebhookResponseBaseEventsItem),
+    events: core.serialization.list(WebhookEventName),
     eventsFrom: core.serialization.property(
         "events_from",
         core.serialization.record(core.serialization.string(), core.serialization.string()),
@@ -28,7 +28,7 @@ export declare namespace WebhookResponseBase {
     export interface Raw {
         webhook_id: string;
         url: string;
-        events: WebhookResponseBaseEventsItem.Raw[];
+        events: WebhookEventName.Raw[];
         events_from: Record<string, string>;
         enabled: boolean;
         disabled_reason?: WebhookResponseBaseDisabledReason.Raw | null;

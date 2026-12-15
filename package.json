@@ -1,11 +1,12 @@
 {
     "name": "@pulse-software/sdk",
-    "version": "2.0.1",
+    "version": "2.1.0",
     "private": false,
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Pulse-Software-Corp/pulse-ai-ts.git"
     },
+    "license": "MIT",
     "type": "commonjs",
     "main": "./dist/cjs/index.js",
     "module": "./dist/esm/index.mjs",
@@ -132,6 +133,17 @@
             },
             "default": "./dist/cjs/api/resources/webhook/exports.js"
         },
+        "./eval": {
+            "import": {
+                "types": "./dist/esm/api/resources/eval/exports.d.mts",
+                "default": "./dist/esm/api/resources/eval/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/eval/exports.d.ts",
+                "default": "./dist/cjs/api/resources/eval/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/eval/exports.js"
+        },
         "./charts/configs": {
             "import": {
                 "types": "./dist/esm/api/resources/charts/resources/configs/exports.d.mts",
@@ -153,6 +165,28 @@
                 "default": "./dist/cjs/api/resources/classify/resources/configs/exports.js"
             },
             "default": "./dist/cjs/api/resources/classify/resources/configs/exports.js"
+        },
+        "./eval/dataset": {
+            "import": {
+                "types": "./dist/esm/api/resources/eval/resources/dataset/exports.d.mts",
+                "default": "./dist/esm/api/resources/eval/resources/dataset/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/eval/resources/dataset/exports.d.ts",
+                "default": "./dist/cjs/api/resources/eval/resources/dataset/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/eval/resources/dataset/exports.js"
+        },
+        "./eval/run": {
+            "import": {
+                "types": "./dist/esm/api/resources/eval/resources/run/exports.d.mts",
+                "default": "./dist/esm/api/resources/eval/resources/run/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/eval/resources/run/exports.d.ts",
+                "default": "./dist/cjs/api/resources/eval/resources/run/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/eval/resources/run/exports.js"
         },
         "./extract/configs": {
             "import": {
@@ -285,5 +319,13 @@
     "engines": {
         "node": ">=18.0.0"
     },
-    "sideEffects": false
+    "sideEffects": false,
+    "description": "TypeScript SDK for the Pulse API",
+    "homepage": "https://docs.runpulse.com/v2/sdks",
+    "keywords": [
+        "pulse",
+        "document-extraction",
+        "ocr",
+        "pdf"
+    ]
 }

@@ -6,6 +6,6 @@
 export interface Storage {
     /** `true` saves the result, and `false` keeps it only until `expires_at`, 24 hours by default. If omitted, it's saved unless your organization turned saving off, which also overrides `true`. Free plans can't send `false`. */
     save?: boolean;
-    /** The dashboard folder to save the result in. Sending it saves the result, so it's refused with `save: false`. Another organization's folder is ignored. */
+    /** The dashboard folder to save the result in. Sending it saves the result, so it's refused with `save: false`. An id that names no folder you can use is refused. */
     folderId?: string;
 }

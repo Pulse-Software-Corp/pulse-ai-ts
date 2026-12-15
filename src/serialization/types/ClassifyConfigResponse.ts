@@ -4,6 +4,7 @@ import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { ClassifyConfig } from "./ClassifyConfig.js";
+import { ClassifyConfigResponseCreatedBy } from "./ClassifyConfigResponseCreatedBy.js";
 
 export const ClassifyConfigResponse: core.serialization.ObjectSchema<
     serializers.ClassifyConfigResponse.Raw,
@@ -14,6 +15,8 @@ export const ClassifyConfigResponse: core.serialization.ObjectSchema<
     config: ClassifyConfig,
     createdAt: core.serialization.property("created_at", core.serialization.string()),
     updatedAt: core.serialization.property("updated_at", core.serialization.string()),
+    createdBy: core.serialization.property("created_by", ClassifyConfigResponseCreatedBy.optional()),
+    etag: core.serialization.string(),
 });
 
 export declare namespace ClassifyConfigResponse {
@@ -23,5 +26,7 @@ export declare namespace ClassifyConfigResponse {
         config: ClassifyConfig.Raw;
         created_at: string;
         updated_at: string;
+        created_by?: ClassifyConfigResponseCreatedBy.Raw | null;
+        etag: string;
     }
 }

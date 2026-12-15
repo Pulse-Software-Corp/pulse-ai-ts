@@ -12,7 +12,7 @@ export interface UpdateWebhookRequest {
     /** The `webhook_id` that `POST /webhook` returned. */
     webhookId: string;
     /** The events to send, replacing the current list. An event you add applies only to jobs created 15 seconds or more after this request. */
-    events?: Pulse.UpdateWebhookRequestEventsItem[];
+    events?: Pulse.WebhookEventName[];
     /** Set to `false` to turn the webhook off, or `true` to turn it back on and clear `disabled_reason`. After 30 days off, it covers only jobs created 15 seconds or more after this request. */
     enabled?: boolean;
     /** A new note. An empty string clears the note. */

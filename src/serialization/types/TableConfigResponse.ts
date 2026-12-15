@@ -4,6 +4,7 @@ import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { TableConfig } from "./TableConfig.js";
+import { TableConfigResponseCreatedBy } from "./TableConfigResponseCreatedBy.js";
 
 export const TableConfigResponse: core.serialization.ObjectSchema<
     serializers.TableConfigResponse.Raw,
@@ -14,6 +15,8 @@ export const TableConfigResponse: core.serialization.ObjectSchema<
     config: TableConfig,
     createdAt: core.serialization.property("created_at", core.serialization.string()),
     updatedAt: core.serialization.property("updated_at", core.serialization.string()),
+    createdBy: core.serialization.property("created_by", TableConfigResponseCreatedBy.optional()),
+    etag: core.serialization.string(),
 });
 
 export declare namespace TableConfigResponse {
@@ -23,5 +26,7 @@ export declare namespace TableConfigResponse {
         config: TableConfig.Raw;
         created_at: string;
         updated_at: string;
+        created_by?: TableConfigResponseCreatedBy.Raw | null;
+        etag: string;
     }
 }

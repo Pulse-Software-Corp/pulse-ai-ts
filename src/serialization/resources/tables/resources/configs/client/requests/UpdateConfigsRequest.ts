@@ -7,7 +7,7 @@ import { TableConfig } from "../../../../../../types/TableConfig.js";
 
 export const UpdateConfigsRequest: core.serialization.Schema<
     serializers.tables.UpdateConfigsRequest.Raw,
-    Omit<Pulse.tables.UpdateConfigsRequest, "configId">
+    Omit<Pulse.tables.UpdateConfigsRequest, "configId" | "ifMatch">
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     config: TableConfig.optional(),

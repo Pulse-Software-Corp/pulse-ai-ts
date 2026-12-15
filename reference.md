@@ -75,7 +75,7 @@ await client.parse.run({});
 <dl>
 <dd>
 
-Get a parse's status. Once it is `completed`, read its result at `GET /parse/{parse_id}/result`. Anyone in your organization can read the status.
+Get a parse's status. Once it is `completed`, read its result at `GET /parse/{parse_id}/result`. An organization admin, or an API key acting as one, can read any parse of the organization; a member who isn't an admin, or a key or OAuth token acting as a member, reads only their own.
 </dd>
 </dl>
 </dd>
@@ -205,7 +205,7 @@ await client.parse.cancel({
 <dl>
 <dd>
 
-Get a completed parse's Markdown, elements and requested outputs, with the pages and credits it used. Anyone in your organization can read it. If your organization's retention deletes a result the first time it's read, save the response, because a later read returns `410`.
+Get a completed parse's Markdown, elements and requested outputs, with the pages and credits it used. An organization admin, or an API key acting as one, can read any parse of the organization; a member who isn't an admin, or a key or OAuth token acting as a member, reads only their own. If your organization's retention deletes a result the first time it's read, save the response, because a later read returns `410`.
 </dd>
 </dl>
 </dd>
@@ -595,7 +595,7 @@ await client.extract.run({
 <dl>
 <dd>
 
-Get an extraction's status. Once it is `completed`, read its data at `GET /extract/{extract_id}/result`. Anyone in your organization can read the status.
+Get an extraction's status. Once it is `completed`, read its data at `GET /extract/{extract_id}/result`. An organization admin, or an API key acting as one, can read any extraction of the organization; a member who isn't an admin, or a key or OAuth token acting as a member, reads only their own.
 </dd>
 </dl>
 </dd>
@@ -1052,7 +1052,7 @@ await client.split.getResult({
 <dl>
 <dd>
 
-Merge a completed parse's tables across pages and return each in the formats you ask for. Send the parse's `parse_id` with `config` or a saved `config_id`. It costs 0.5 credits per table returned. By default, the call waits for the job to end. With `async: true`, it returns `202` at once. Read the tables at `GET /tables/{tables_id}/result`. Tables must be enabled for your organization.
+Merge a completed parse's tables across pages and return each in the formats you ask for. Send the parse's `parse_id` with `config` or a saved `config_id`. It costs 0.25 credits per table in the parse's selected pages, before merging (1.25 with `effort: high`). By default, the call waits for the job to end. With `async: true`, it returns `202` at once. Read the tables at `GET /tables/{tables_id}/result`. Tables must be enabled for your organization.
 </dd>
 </dl>
 </dd>
@@ -1117,7 +1117,7 @@ await client.tables.run({
 <dl>
 <dd>
 
-Get a tables job's status. Once it is `completed`, read its tables at `GET /tables/{tables_id}/result`. Anyone in your organization can read the status.
+Get a tables job's status. Once it is `completed`, read its tables at `GET /tables/{tables_id}/result`. An organization admin, or an API key acting as one, can read any job of the organization; a member who isn't an admin, or a key or OAuth token acting as a member, reads only their own.
 </dd>
 </dl>
 </dd>
@@ -1247,7 +1247,7 @@ await client.tables.cancel({
 <dl>
 <dd>
 
-Get a completed job's tables in the formats `config.format` asked for, with the credits it used. Anyone in your organization can read it. A `TABLE_ANALYSIS_SKIPPED`, `MERGE_NOT_VERIFIED` or `MERGE_FALLBACK` warning means some cross-page merges may be wrong, so check those tables.
+Get a completed job's tables in the formats `config.format` asked for, with the credits it used. An organization admin, or an API key acting as one, can read any job of the organization; a member who isn't an admin, or a key or OAuth token acting as a member, reads only their own.
 </dd>
 </dl>
 </dd>
@@ -1833,7 +1833,7 @@ await client.pipeline.getResult({
 <dl>
 <dd>
 
-Get the pages processed and credits used by your organization's jobs created in the window, with your plan's credit allowance. Calling this endpoint is free.
+Get the pages processed and credits used by your organization's jobs created in the window, with your plan's credit allowance. The totals are your organization's whoever asks. Calling this endpoint is free.
 </dd>
 </dl>
 </dd>
@@ -1897,7 +1897,7 @@ await client.usage.get();
 <dl>
 <dd>
 
-List your organization's webhooks, newest first, without their secrets or header values.
+List your organization's webhooks, newest first, without their secrets or header values. Any member of the organization can, and each webhook's `url` is answered whole.
 </dd>
 </dl>
 </dd>
@@ -2017,7 +2017,7 @@ await client.webhook.create({
 <dl>
 <dd>
 
-Get one of your organization's webhooks, without its secret or header values.
+Get one of your organization's webhooks, without its secret or header values. Any member of the organization can, and its `url` is answered whole.
 </dd>
 </dl>
 </dd>
@@ -2330,6 +2330,462 @@ await client.webhook.ping({
 </dl>
 </details>
 
+## Eval
+<details><summary><code>client.eval.<a href="/src/api/resources/eval/client/Client.ts">createParse</a>({ ...params }) -> Pulse.ParseEvalResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a parse eval: a name, a parse dataset, and how much each item of the parse rubric counts in a document's score. Creating an eval runs nothing, and an eval can't be changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.createParse({
+    name: "name",
+    datasetId: "dataset_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.CreateParseEvalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EvalClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.<a href="/src/api/resources/eval/client/Client.ts">getParse</a>({ ...params }) -> Pulse.ParseEvalResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get one eval, exactly as creating it returned it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.getParse({
+    evalId: "eval_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.GetParseEvalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EvalClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.<a href="/src/api/resources/eval/client/Client.ts">listParseRuns</a>({ ...params }) -> Pulse.RunListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List an eval's runs, newest first, or only the runs you started when you aren't an admin: each run's `run_id`, `name` and `status`, its `overall` once it has completed, and when it was created and ended. Read a run's scores for each item and each document at `GET /eval/run/parse/{run_id}/result`. Send `limit` to list a page at a time: each page's `next_cursor`, sent as `cursor`, lists the next.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.listParseRuns({
+    evalId: "eval_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.ListParseRunsEvalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EvalClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.<a href="/src/api/resources/eval/client/Client.ts">createExtract</a>({ ...params }) -> Pulse.ExtractEvalResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an extract eval: a name, an extract dataset, and how much each item of the extract rubric counts in a document's score. Creating an eval runs nothing, and an eval can't be changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.createExtract({
+    name: "name",
+    datasetId: "dataset_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.CreateExtractEvalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EvalClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.<a href="/src/api/resources/eval/client/Client.ts">getExtract</a>({ ...params }) -> Pulse.ExtractEvalResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get one eval, exactly as creating it returned it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.getExtract({
+    evalId: "eval_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.GetExtractEvalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EvalClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.<a href="/src/api/resources/eval/client/Client.ts">listExtractRuns</a>({ ...params }) -> Pulse.RunListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List an eval's runs, newest first, or only the runs you started when you aren't an admin: each run's `run_id`, `name` and `status`, its `overall` once it has completed, and when it was created and ended. Read a run's scores for each item and each document at `GET /eval/run/extract/{run_id}/result`. Send `limit` to list a page at a time: each page's `next_cursor`, sent as `cursor`, lists the next.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.listExtractRuns({
+    evalId: "eval_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.ListExtractRunsEvalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EvalClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.<a href="/src/api/resources/eval/client/Client.ts">list</a>({ ...params }) -> Pulse.EvalListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List your organization's evals, or only the ones you created when you aren't an admin, newest first: parse and extract together, or one `type`. An entry is the whole eval, with its `type`. Send `limit` to list a page at a time: each page's `next_cursor`, sent as `cursor`, lists the next.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.ListEvalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EvalClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Charts Configs
 <details><summary><code>client.charts.configs.<a href="/src/api/resources/charts/resources/configs/client/Client.ts">list</a>() -> Pulse.ChartsConfigListResponse</code></summary>
 <dl>
@@ -2343,7 +2799,7 @@ await client.webhook.ping({
 <dl>
 <dd>
 
-List your organization's saved `/charts` configs, newest first.
+List your organization's saved `/charts` configs, or only the ones you saved when you aren't an admin, newest first.
 </dd>
 </dl>
 </dd>
@@ -2519,7 +2975,7 @@ await client.charts.configs.deleteAll();
 <dl>
 <dd>
 
-Get one of your organization's saved `/charts` configs.
+Get a saved `/charts` config: any of your organization's, or one you saved when you aren't an admin.
 </dd>
 </dl>
 </dd>
@@ -2584,7 +3040,7 @@ await client.charts.configs.get({
 <dl>
 <dd>
 
-Delete a saved config. Its id is refused afterwards.
+Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
 </dd>
 </dl>
 </dd>
@@ -2649,7 +3105,7 @@ await client.charts.configs.delete({
 <dl>
 <dd>
 
-Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
 </dd>
 </dl>
 </dd>
@@ -2715,7 +3171,7 @@ await client.charts.configs.update({
 <dl>
 <dd>
 
-List your organization's saved `/classify` configs, newest first.
+List your organization's saved `/classify` configs, or only the ones you saved when you aren't an admin, newest first.
 </dd>
 </dl>
 </dd>
@@ -2895,7 +3351,7 @@ await client.classify.configs.deleteAll();
 <dl>
 <dd>
 
-Get one of your organization's saved `/classify` configs.
+Get a saved `/classify` config: any of your organization's, or one you saved when you aren't an admin.
 </dd>
 </dl>
 </dd>
@@ -2960,7 +3416,7 @@ await client.classify.configs.get({
 <dl>
 <dd>
 
-Delete a saved config. Its id is refused afterwards.
+Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
 </dd>
 </dl>
 </dd>
@@ -3025,7 +3481,7 @@ await client.classify.configs.delete({
 <dl>
 <dd>
 
-Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
 </dd>
 </dl>
 </dd>
@@ -3078,6 +3534,996 @@ await client.classify.configs.update({
 </dl>
 </details>
 
+## Eval Dataset
+<details><summary><code>client.eval.dataset.<a href="/src/api/resources/eval/resources/dataset/client/Client.ts">createParse</a>({ ...params }) -> Pulse.ParseDatasetResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a parse dataset: a named list of documents, each a `file_url` and, if you have one, a `ground_truth_url`. A PDF or an image sent without one is still scored. Nothing is fetched here: a run reads each URL when it needs it, so the URLs must still work then. A dataset can't be edited; to change its documents, create a new one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.dataset.createParse({
+    name: "name",
+    documents: [{
+            fileUrl: "file_url"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.CreateParseDatasetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DatasetClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.dataset.<a href="/src/api/resources/eval/resources/dataset/client/Client.ts">getParse</a>({ ...params }) -> Pulse.ParseDatasetResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get one dataset, exactly as creating it returned it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.dataset.getParse({
+    datasetId: "dataset_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.GetParseDatasetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DatasetClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.dataset.<a href="/src/api/resources/eval/resources/dataset/client/Client.ts">deleteParse</a>({ ...params }) -> Pulse.DatasetDeleteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a dataset with its kept ground truths and its evals. If the request fails part way, send it again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.dataset.deleteParse({
+    datasetId: "dataset_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.DeleteParseDatasetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DatasetClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.dataset.<a href="/src/api/resources/eval/resources/dataset/client/Client.ts">createExtract</a>({ ...params }) -> Pulse.ExtractDatasetResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an extract dataset: a named list of documents, each a `file_url` and a `ground_truth_url`, with the `parse_config` that parses them and the `input_schema` their extractions fill. Nothing is fetched here: a run reads each URL when it needs it, so the URLs must still work then. A dataset can't be edited; to change its documents, create a new one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.dataset.createExtract({
+    name: "name",
+    parseConfig: {
+        model: "ultra-2"
+    },
+    inputSchema: {
+        "key": "value"
+    },
+    documents: [{
+            fileUrl: "file_url",
+            groundTruthUrl: "ground_truth_url"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.CreateExtractDatasetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DatasetClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.dataset.<a href="/src/api/resources/eval/resources/dataset/client/Client.ts">getExtract</a>({ ...params }) -> Pulse.ExtractDatasetResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get one dataset, exactly as creating it returned it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.dataset.getExtract({
+    datasetId: "dataset_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.GetExtractDatasetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DatasetClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.dataset.<a href="/src/api/resources/eval/resources/dataset/client/Client.ts">deleteExtract</a>({ ...params }) -> Pulse.DatasetDeleteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a dataset with its kept ground truths and its evals. If the request fails part way, send it again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.dataset.deleteExtract({
+    datasetId: "dataset_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.DeleteExtractDatasetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DatasetClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.dataset.<a href="/src/api/resources/eval/resources/dataset/client/Client.ts">list</a>({ ...params }) -> Pulse.DatasetListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List your organization's datasets, or only the ones you created when you aren't an admin, newest first: parse and extract together, or one `type`. An entry is the dataset without its documents, `parse_config` and `input_schema`, with its `type`. Send `limit` to list a page at a time: each page's `next_cursor`, sent as `cursor`, lists the next.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.dataset.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.ListDatasetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DatasetClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Eval Run
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">runParse</a>({ ...params }) -> Pulse.RunResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Run a parse eval with a parse config: `config`, the config of `POST /parse` and checked as it checks it, or `config_id`, a saved one. Each document's ground truth is made ready the first time a run needs it and kept, or, where your organization's retention doesn't keep data, by each run and deleted once graded; a document sent without one costs 15 credits a page each time one is made, if your plan and key cover it. Each document is graded for free; a step that fails costs nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.runParse({
+    name: "name",
+    evalId: "eval_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.RunParseRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">getParse</a>({ ...params }) -> Pulse.ParseRunStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a run's status, with its documents counted by the step each has reached. The run has ended once `status` is `completed`, `failed` or `canceled`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.getParse({
+    runId: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.GetParseRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">cancelParse</a>({ ...params }) -> Pulse.ParseRunStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a run that hasn't ended. Its parses still running are canceled. An admin of your organization can cancel any run. A member who isn't an admin, or an API key they created, cancels only a run they started.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.cancelParse({
+    runId: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.CancelParseRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">getParseResult</a>({ ...params }) -> Pulse.ParseRunResult</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a completed run's result: its overall score, each rubric item's score and each document's scores or error, with the config it tested. Scores are not rounded. It is kept as your organization's retention keeps results.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.getParseResult({
+    runId: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.GetParseResultRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">runExtract</a>({ ...params }) -> Pulse.RunResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Run an extract eval with an extract config: `config`, the config of `POST /extract` and checked as it checks it, or `config_id`, a saved one; its `input_schema` must be the dataset's in everything but descriptions, titles, examples and comments. The first run parses the dataset's documents with its `parse_config`, and later runs reuse the parses; if your organization's retention doesn't keep data, every run parses them. Each document is extracted, billed as `POST /extract` bills, and graded for free; a step that fails costs nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.runExtract({
+    name: "name",
+    evalId: "eval_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.RunExtractRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">getExtract</a>({ ...params }) -> Pulse.ExtractRunStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a run's status, with its documents counted by the step each has reached. The run has ended once `status` is `completed`, `failed` or `canceled`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.getExtract({
+    runId: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.GetExtractRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">cancelExtract</a>({ ...params }) -> Pulse.ExtractRunStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a run that hasn't ended. Its extractions still running are canceled, and its own parses where it has them; the dataset's parses, which later runs reuse, are kept. An admin of your organization can cancel any run. A member who isn't an admin, or an API key they created, cancels only a run they started.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.cancelExtract({
+    runId: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.CancelExtractRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.eval.run.<a href="/src/api/resources/eval/resources/run/client/Client.ts">getExtractResult</a>({ ...params }) -> Pulse.ExtractRunResult</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a completed run's result: its overall score, each rubric item's score and each document's scores or error, with the config it tested. Each graded document's `fields` names each field counted right, wrong, missing and made up, with the values compared. List items are paired by what they hold. `correct`, `wrong` and `missing` name a field by its place in the ground truth. `made_up` names a field by its place in the extraction. Scores are not rounded. It is kept as your organization's retention keeps results.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.eval.run.getExtractResult({
+    runId: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Pulse.eval.GetExtractResultRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RunClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Extract Configs
 <details><summary><code>client.extract.configs.<a href="/src/api/resources/extract/resources/configs/client/Client.ts">list</a>() -> Pulse.ExtractConfigListResponse</code></summary>
 <dl>
@@ -3091,7 +4537,7 @@ await client.classify.configs.update({
 <dl>
 <dd>
 
-List your organization's saved `/extract` configs, newest first.
+List your organization's saved `/extract` configs, or only the ones you saved when you aren't an admin, newest first.
 </dd>
 </dl>
 </dd>
@@ -3271,7 +4717,7 @@ await client.extract.configs.deleteAll();
 <dl>
 <dd>
 
-Get one of your organization's saved `/extract` configs.
+Get a saved `/extract` config: any of your organization's, or one you saved when you aren't an admin.
 </dd>
 </dl>
 </dd>
@@ -3336,7 +4782,7 @@ await client.extract.configs.get({
 <dl>
 <dd>
 
-Delete a saved config. Its id is refused afterwards.
+Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
 </dd>
 </dl>
 </dd>
@@ -3401,7 +4847,7 @@ await client.extract.configs.delete({
 <dl>
 <dd>
 
-Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
 </dd>
 </dl>
 </dd>
@@ -3467,7 +4913,7 @@ await client.extract.configs.update({
 <dl>
 <dd>
 
-List your organization's saved `/parse` configs, newest first.
+List your organization's saved `/parse` configs, or only the ones you saved when you aren't an admin, newest first.
 </dd>
 </dl>
 </dd>
@@ -3645,7 +5091,7 @@ await client.parse.configs.deleteAll();
 <dl>
 <dd>
 
-Get one of your organization's saved `/parse` configs.
+Get a saved `/parse` config: any of your organization's, or one you saved when you aren't an admin.
 </dd>
 </dl>
 </dd>
@@ -3710,7 +5156,7 @@ await client.parse.configs.get({
 <dl>
 <dd>
 
-Delete a saved config. Its id is refused afterwards.
+Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
 </dd>
 </dl>
 </dd>
@@ -3775,7 +5221,7 @@ await client.parse.configs.delete({
 <dl>
 <dd>
 
-Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
 </dd>
 </dl>
 </dd>
@@ -3969,7 +5415,7 @@ await client.parse.batch.get({
 <dl>
 <dd>
 
-Cancel a batch that hasn't ended. The batch becomes `canceled` at once, and its unfinished jobs are canceled within seconds. A job that finishes first keeps its result, so `summary` and the manifest can change until every job has ended. Anyone in your organization can cancel a batch. A batch that has already ended returns `409`.
+Cancel a batch that hasn't ended. The batch becomes `canceled` at once, and its unfinished jobs are canceled within seconds. A job that finishes first keeps its result, so `summary` and the manifest can change until every job has ended. Only the user who started a batch, or an API key they created, can cancel it. A batch that has already ended returns `409`.
 </dd>
 </dl>
 </dd>
@@ -4100,7 +5546,7 @@ await client.parse.batch.getResult({
 <dl>
 <dd>
 
-List your organization's saved `/pipeline` configs, newest first.
+List your organization's saved `/pipeline` configs, or only the ones you saved when you aren't an admin, newest first.
 </dd>
 </dl>
 </dd>
@@ -4283,7 +5729,7 @@ await client.pipeline.configs.deleteAll();
 <dl>
 <dd>
 
-Get one of your organization's saved `/pipeline` configs.
+Get a saved `/pipeline` config: any of your organization's, or one you saved when you aren't an admin.
 </dd>
 </dl>
 </dd>
@@ -4348,7 +5794,7 @@ await client.pipeline.configs.get({
 <dl>
 <dd>
 
-Delete a saved config. Its id is refused afterwards.
+Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
 </dd>
 </dl>
 </dd>
@@ -4413,7 +5859,7 @@ await client.pipeline.configs.delete({
 <dl>
 <dd>
 
-Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
 </dd>
 </dl>
 </dd>
@@ -4534,7 +5980,7 @@ await client.settings.org.get();
 <dl>
 <dd>
 
-Change your organization's settings. Only the fields you send change, and `{}` changes nothing. Only an organization admin can make changes. A new `default_api_version` takes effect within a minute.
+Change your organization's settings. Only the fields you send change, and `{}` changes nothing. Only an organization admin signed in to the dashboard can make changes, so an API key is refused. A new `default_api_version` takes effect within a minute.
 </dd>
 </dl>
 </dd>
@@ -4598,7 +6044,7 @@ await client.settings.org.update();
 <dl>
 <dd>
 
-List your organization's saved `/split` configs, newest first.
+List your organization's saved `/split` configs, or only the ones you saved when you aren't an admin, newest first.
 </dd>
 </dl>
 </dd>
@@ -4778,7 +6224,7 @@ await client.split.configs.deleteAll();
 <dl>
 <dd>
 
-Get one of your organization's saved `/split` configs.
+Get a saved `/split` config: any of your organization's, or one you saved when you aren't an admin.
 </dd>
 </dl>
 </dd>
@@ -4843,7 +6289,7 @@ await client.split.configs.get({
 <dl>
 <dd>
 
-Delete a saved config. Its id is refused afterwards.
+Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
 </dd>
 </dl>
 </dd>
@@ -4908,7 +6354,7 @@ await client.split.configs.delete({
 <dl>
 <dd>
 
-Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
 </dd>
 </dl>
 </dd>
@@ -4974,7 +6420,7 @@ await client.split.configs.update({
 <dl>
 <dd>
 
-List your organization's saved `/tables` configs, newest first.
+List your organization's saved `/tables` configs, or only the ones you saved when you aren't an admin, newest first.
 </dd>
 </dl>
 </dd>
@@ -5150,7 +6596,7 @@ await client.tables.configs.deleteAll();
 <dl>
 <dd>
 
-Get one of your organization's saved `/tables` configs.
+Get a saved `/tables` config: any of your organization's, or one you saved when you aren't an admin.
 </dd>
 </dl>
 </dd>
@@ -5215,7 +6661,7 @@ await client.tables.configs.get({
 <dl>
 <dd>
 
-Delete a saved config. Its id is refused afterwards.
+Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
 </dd>
 </dl>
 </dd>
@@ -5280,7 +6726,7 @@ await client.tables.configs.delete({
 <dl>
 <dd>
 
-Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
 </dd>
 </dl>
 </dd>

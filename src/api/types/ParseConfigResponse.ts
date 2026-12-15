@@ -8,4 +8,8 @@ export interface ParseConfigResponse {
     config: Pulse.ParseConfig;
     createdAt: string;
     updatedAt: string;
+    /** Who saved the config: a member, or an API key and its member. */
+    createdBy?: Pulse.ParseConfigResponseCreatedBy;
+    /** This version of the config, sent as `If-Match` to change it. */
+    etag: string;
 }

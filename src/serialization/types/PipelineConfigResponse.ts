@@ -4,6 +4,7 @@ import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { PipelineConfig } from "./PipelineConfig.js";
+import { PipelineConfigResponseCreatedBy } from "./PipelineConfigResponseCreatedBy.js";
 
 export const PipelineConfigResponse: core.serialization.ObjectSchema<
     serializers.PipelineConfigResponse.Raw,
@@ -14,6 +15,8 @@ export const PipelineConfigResponse: core.serialization.ObjectSchema<
     config: PipelineConfig,
     createdAt: core.serialization.property("created_at", core.serialization.string()),
     updatedAt: core.serialization.property("updated_at", core.serialization.string()),
+    createdBy: core.serialization.property("created_by", PipelineConfigResponseCreatedBy.optional()),
+    etag: core.serialization.string(),
 });
 
 export declare namespace PipelineConfigResponse {
@@ -23,5 +26,7 @@ export declare namespace PipelineConfigResponse {
         config: PipelineConfig.Raw;
         created_at: string;
         updated_at: string;
+        created_by?: PipelineConfigResponseCreatedBy.Raw | null;
+        etag: string;
     }
 }

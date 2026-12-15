@@ -246,7 +246,7 @@ export class ExtractClient {
     }
 
     /**
-     * Get an extraction's status. Once it is `completed`, read its data at `GET /extract/{extract_id}/result`. Anyone in your organization can read the status.
+     * Get an extraction's status. Once it is `completed`, read its data at `GET /extract/{extract_id}/result`. An organization admin, or an API key acting as one, can read any extraction of the organization; a member who isn't an admin, or a key or OAuth token acting as a member, reads only their own.
      *
      * @param {Pulse.GetExtractRequest} request
      * @param {ExtractClient.RequestOptions} requestOptions - Request-specific configuration.

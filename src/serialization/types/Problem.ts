@@ -23,6 +23,7 @@ export const Problem: core.serialization.ObjectSchema<serializers.Problem.Raw, P
         errors: core.serialization.list(FieldIssue).optional(),
         resource: core.serialization.string().optional(),
         reason: core.serialization.string().optional(),
+        provider: core.serialization.string().optional(),
         parseId: core.serialization.property("parse_id", core.serialization.string().optional()),
         extractId: core.serialization.property("extract_id", core.serialization.string().optional()),
         splitId: core.serialization.property("split_id", core.serialization.string().optional()),
@@ -66,6 +67,7 @@ export declare namespace Problem {
         errors?: FieldIssue.Raw[] | null;
         resource?: string | null;
         reason?: string | null;
+        provider?: string | null;
         parse_id?: string | null;
         extract_id?: string | null;
         split_id?: string | null;

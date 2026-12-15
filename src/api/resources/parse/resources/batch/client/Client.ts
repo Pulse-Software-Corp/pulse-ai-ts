@@ -400,7 +400,7 @@ export class BatchClient {
     }
 
     /**
-     * Cancel a batch that hasn't ended. The batch becomes `canceled` at once, and its unfinished jobs are canceled within seconds. A job that finishes first keeps its result, so `summary` and the manifest can change until every job has ended. Anyone in your organization can cancel a batch. A batch that has already ended returns `409`.
+     * Cancel a batch that hasn't ended. The batch becomes `canceled` at once, and its unfinished jobs are canceled within seconds. A job that finishes first keeps its result, so `summary` and the manifest can change until every job has ended. Only the user who started a batch, or an API key they created, can cancel it. A batch that has already ended returns `409`.
      *
      * @param {Pulse.parse.CancelBatchRequest} request
      * @param {BatchClient.RequestOptions} requestOptions - Request-specific configuration.

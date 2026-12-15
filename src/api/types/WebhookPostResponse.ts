@@ -11,7 +11,7 @@ export interface WebhookPostResponse {
     /** The URL Pulse sends this webhook's events to. */
     url: string;
     /** The events this webhook receives. An empty list means none. */
-    events: Pulse.WebhookPostResponseEventsItem[];
+    events: Pulse.WebhookEventName[];
     /** For each event, the time it takes effect. The event is sent only for jobs created after that time. */
     eventsFrom: Record<string, string>;
     /** Whether Pulse sends events to this webhook. It's `false` when you or Pulse turned the webhook off. */

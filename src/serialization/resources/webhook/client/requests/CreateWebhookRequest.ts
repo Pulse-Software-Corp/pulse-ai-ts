@@ -3,14 +3,14 @@
 import type * as Pulse from "../../../../../api/index.js";
 import * as core from "../../../../../core/index.js";
 import type * as serializers from "../../../../index.js";
-import { CreateWebhookRequestEventsItem } from "../../types/CreateWebhookRequestEventsItem.js";
+import { WebhookEventName } from "../../../../types/WebhookEventName.js";
 
 export const CreateWebhookRequest: core.serialization.Schema<
     serializers.CreateWebhookRequest.Raw,
     Pulse.CreateWebhookRequest
 > = core.serialization.object({
     url: core.serialization.string(),
-    events: core.serialization.list(CreateWebhookRequestEventsItem).optional(),
+    events: core.serialization.list(WebhookEventName).optional(),
     description: core.serialization.string().optional(),
     headers: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
     secret: core.serialization.string().optional(),
@@ -19,7 +19,7 @@ export const CreateWebhookRequest: core.serialization.Schema<
 export declare namespace CreateWebhookRequest {
     export interface Raw {
         url: string;
-        events?: CreateWebhookRequestEventsItem.Raw[] | null;
+        events?: WebhookEventName.Raw[] | null;
         description?: string | null;
         headers?: Record<string, string> | null;
         secret?: string | null;

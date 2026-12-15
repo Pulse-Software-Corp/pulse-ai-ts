@@ -7,7 +7,7 @@ import { ParseConfig } from "../../../../../../types/ParseConfig.js";
 
 export const UpdateConfigsRequest: core.serialization.Schema<
     serializers.parse.UpdateConfigsRequest.Raw,
-    Omit<Pulse.parse.UpdateConfigsRequest, "configId">
+    Omit<Pulse.parse.UpdateConfigsRequest, "configId" | "ifMatch">
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     config: ParseConfig.optional(),

@@ -2,6 +2,7 @@
 
 import { ChartsClient } from "./api/resources/charts/client/Client.js";
 import { ClassifyClient } from "./api/resources/classify/client/Client.js";
+import { EvalClient } from "./api/resources/eval/client/Client.js";
 import { ExtractClient } from "./api/resources/extract/client/Client.js";
 import { ParseClient } from "./api/resources/parse/client/Client.js";
 import { PipelineClient } from "./api/resources/pipeline/client/Client.js";
@@ -31,6 +32,7 @@ export class PulseClient {
     protected _pipeline: PipelineClient | undefined;
     protected _usage: UsageClient | undefined;
     protected _webhook: WebhookClient | undefined;
+    protected _eval: EvalClient | undefined;
     protected _settings: SettingsClient | undefined;
 
     constructor(options: PulseClient.Options) {
@@ -71,6 +73,10 @@ export class PulseClient {
 
     public get webhook(): WebhookClient {
         return (this._webhook ??= new WebhookClient(this._options));
+    }
+
+    public get eval(): EvalClient {
+        return (this._eval ??= new EvalClient(this._options));
     }
 
     public get settings(): SettingsClient {

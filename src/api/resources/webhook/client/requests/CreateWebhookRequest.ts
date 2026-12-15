@@ -12,7 +12,7 @@ export interface CreateWebhookRequest {
     /** The URL Pulse sends events to: a public `https` URL on port 443, at most 2,048 characters, with no credentials in it. You can't change it later. */
     url: string;
     /** The events to send, each named `<job type>.<status>`, such as `extract.completed`. Defaults to none. */
-    events?: Pulse.CreateWebhookRequestEventsItem[];
+    events?: Pulse.WebhookEventName[];
     /** A note for your own reference. */
     description?: string;
     /** Static headers to send with every delivery, such as a token your gateway checks. You can set up to 5, but not Pulse's own, such as `Content-Type` or `webhook-*`. Values are encrypted and never returned. */

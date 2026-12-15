@@ -7,7 +7,7 @@ import { ExtractConfig } from "../../../../../../types/ExtractConfig.js";
 
 export const UpdateConfigsRequest: core.serialization.Schema<
     serializers.extract.UpdateConfigsRequest.Raw,
-    Omit<Pulse.extract.UpdateConfigsRequest, "configId">
+    Omit<Pulse.extract.UpdateConfigsRequest, "configId" | "ifMatch">
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     config: ExtractConfig.optional(),

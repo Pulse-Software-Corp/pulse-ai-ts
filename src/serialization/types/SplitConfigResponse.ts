@@ -4,6 +4,7 @@ import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { SplitConfig } from "./SplitConfig.js";
+import { SplitConfigResponseCreatedBy } from "./SplitConfigResponseCreatedBy.js";
 
 export const SplitConfigResponse: core.serialization.ObjectSchema<
     serializers.SplitConfigResponse.Raw,
@@ -14,6 +15,8 @@ export const SplitConfigResponse: core.serialization.ObjectSchema<
     config: SplitConfig,
     createdAt: core.serialization.property("created_at", core.serialization.string()),
     updatedAt: core.serialization.property("updated_at", core.serialization.string()),
+    createdBy: core.serialization.property("created_by", SplitConfigResponseCreatedBy.optional()),
+    etag: core.serialization.string(),
 });
 
 export declare namespace SplitConfigResponse {
@@ -23,5 +26,7 @@ export declare namespace SplitConfigResponse {
         config: SplitConfig.Raw;
         created_at: string;
         updated_at: string;
+        created_by?: SplitConfigResponseCreatedBy.Raw | null;
+        etag: string;
     }
 }

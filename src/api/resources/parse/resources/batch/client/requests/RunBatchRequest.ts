@@ -10,7 +10,7 @@ import type * as Pulse from "../../../../../../index.js";
 export interface RunBatchRequest {
     /** The documents to parse, as `multipart/form-data` file parts, each named `files`. Files without a supported extension (`.pdf`, `.jpg`, `.jpeg`, `.png`, `.tif`, `.tiff`, `.docx`, `.pptx`, `.xlsx`, `.xlsm`, `.xls`, `.html`, `.htm`) and hidden files are skipped. */
     files?: core.file.Uploadable[] | undefined;
-    /** Public `http` or `https` URLs, or `s3://` or `gs://` URLs of public objects or of your organization's Pulse files. Each is fetched when its job runs, so a signed URL must still be valid then. */
+    /** Public `http` or `https` URLs, or `s3://` or `gs://` URLs of public objects or your Pulse files, fetched when each job runs, so signed URLs must stay valid. A private-network URL refuses the whole batch. */
     fileUrls?: string[];
     /** A folder anyone can list and read, as `s3://<bucket>/<folder>/`, `gs://<bucket>/<folder>/`, `https://<account>.blob.core.windows.net/<container>/<folder>/` or the bucket's `https` URL. Hidden and archived files are skipped. It can hold at most 1,000 supported files and 10,000 objects. */
     folderUrl?: string;

@@ -7,7 +7,7 @@ import { SplitConfig } from "../../../../../../types/SplitConfig.js";
 
 export const UpdateConfigsRequest: core.serialization.Schema<
     serializers.split.UpdateConfigsRequest.Raw,
-    Omit<Pulse.split.UpdateConfigsRequest, "configId">
+    Omit<Pulse.split.UpdateConfigsRequest, "configId" | "ifMatch">
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     config: SplitConfig.optional(),

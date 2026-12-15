@@ -10,4 +10,6 @@ export interface TableConfig {
     format?: Pulse.TableConfigFormat;
     /** The parse result's pages to take tables from, listed as numbers and ranges from 1, such as `1-3, 6, 8-end` (`end` is the last page). Defaults to every page. Tables merge only within these pages. */
     pageRange?: string;
+    /** How carefully the tables' pieces are read before they are merged. `high` reads them as /extract's `effort: high` does, more slowly, for 1 more credit a table. */
+    effort?: Pulse.TableConfigEffort;
 }

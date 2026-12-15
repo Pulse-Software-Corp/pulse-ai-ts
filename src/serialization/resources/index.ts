@@ -1,6 +1,9 @@
 export * from "./charts/client/requests/index.js";
 export * as charts from "./charts/index.js";
 export * as classify from "./classify/index.js";
+export * from "./eval/client/requests/index.js";
+export * as eval from "./eval/index.js";
+export * from "./eval/types/index.js";
 export * from "./extract/client/requests/index.js";
 export * as extract from "./extract/index.js";
 export * as parse from "./parse/index.js";
@@ -12,4 +15,3 @@ export * from "./tables/client/requests/index.js";
 export * as tables from "./tables/index.js";
 export * from "./webhook/client/requests/index.js";
 export * as webhook from "./webhook/index.js";
-export * from "./webhook/types/index.js";

@@ -9,4 +9,6 @@
 export interface DeleteConfigsRequest {
     /** The saved config's `config_id`. */
     configId: string;
+    /** The config's `etag`, or `*` for any. */
+    ifMatch?: string;
 }

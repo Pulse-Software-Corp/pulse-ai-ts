@@ -28,7 +28,7 @@ export class WebhookClient {
     }
 
     /**
-     * List your organization's webhooks, newest first, without their secrets or header values.
+     * List your organization's webhooks, newest first, without their secrets or header values. Any member of the organization can, and each webhook's `url` is answered whole.
      *
      * @param {WebhookClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -364,7 +364,7 @@ export class WebhookClient {
     }
 
     /**
-     * Get one of your organization's webhooks, without its secret or header values.
+     * Get one of your organization's webhooks, without its secret or header values. Any member of the organization can, and its `url` is answered whole.
      *
      * @param {Pulse.GetWebhookRequest} request
      * @param {WebhookClient.RequestOptions} requestOptions - Request-specific configuration.

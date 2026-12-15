@@ -7,7 +7,7 @@ import { ChartsConfig } from "../../../../../../types/ChartsConfig.js";
 
 export const UpdateConfigsRequest: core.serialization.Schema<
     serializers.charts.UpdateConfigsRequest.Raw,
-    Omit<Pulse.charts.UpdateConfigsRequest, "configId">
+    Omit<Pulse.charts.UpdateConfigsRequest, "configId" | "ifMatch">
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     config: ChartsConfig.optional(),

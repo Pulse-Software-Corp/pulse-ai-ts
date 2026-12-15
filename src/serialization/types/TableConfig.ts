@@ -3,17 +3,20 @@
 import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
+import { TableConfigEffort } from "./TableConfigEffort.js";
 import { TableConfigFormat } from "./TableConfigFormat.js";
 
 export const TableConfig: core.serialization.ObjectSchema<serializers.TableConfig.Raw, Pulse.TableConfig> =
     core.serialization.object({
         format: TableConfigFormat.optional(),
         pageRange: core.serialization.property("page_range", core.serialization.string().optional()),
+        effort: TableConfigEffort.optional(),
     });
 
 export declare namespace TableConfig {
     export interface Raw {
         format?: TableConfigFormat.Raw | null;
         page_range?: string | null;
+        effort?: TableConfigEffort.Raw | null;
     }
 }

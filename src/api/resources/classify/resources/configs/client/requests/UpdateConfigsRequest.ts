@@ -11,6 +11,8 @@ import type * as Pulse from "../../../../../../index.js";
 export interface UpdateConfigsRequest {
     /** The saved config's `config_id`. */
     configId: string;
+    /** The config's `etag`, or `*` for any. */
+    ifMatch?: string;
     name?: string;
     config?: Pulse.ClassifyConfig;
 }

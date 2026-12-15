@@ -10,7 +10,7 @@ export interface BaseElement {
     confidence: number | null;
     /** The element's text. For a table, it's the table as HTML. */
     content: string;
-    /** `true` on a ticked checkbox or radio button. Present only with `enhancements.detect: ["selections"]`. */
+    /** `true` on a ticked checkbox or radio button, and `false` on one detected as not ticked. Present only with `enhancements.detect: ["selections"]`. */
     selected?: boolean;
     /** The element's page, counted from 1 within the selected pages. With `page_range` `5-7`, the document's page 5 is page 1. */
     page: number;

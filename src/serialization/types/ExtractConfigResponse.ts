@@ -4,6 +4,7 @@ import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { ExtractConfig } from "./ExtractConfig.js";
+import { ExtractConfigResponseCreatedBy } from "./ExtractConfigResponseCreatedBy.js";
 
 export const ExtractConfigResponse: core.serialization.ObjectSchema<
     serializers.ExtractConfigResponse.Raw,
@@ -14,6 +15,8 @@ export const ExtractConfigResponse: core.serialization.ObjectSchema<
     config: ExtractConfig,
     createdAt: core.serialization.property("created_at", core.serialization.string()),
     updatedAt: core.serialization.property("updated_at", core.serialization.string()),
+    createdBy: core.serialization.property("created_by", ExtractConfigResponseCreatedBy.optional()),
+    etag: core.serialization.string(),
 });
 
 export declare namespace ExtractConfigResponse {
@@ -23,5 +26,7 @@ export declare namespace ExtractConfigResponse {
         config: ExtractConfig.Raw;
         created_at: string;
         updated_at: string;
+        created_by?: ExtractConfigResponseCreatedBy.Raw | null;
+        etag: string;
     }
 }

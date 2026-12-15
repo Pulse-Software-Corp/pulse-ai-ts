@@ -27,7 +27,7 @@ export class UsageClient {
     }
 
     /**
-     * Get the pages processed and credits used by your organization's jobs created in the window, with your plan's credit allowance. Calling this endpoint is free.
+     * Get the pages processed and credits used by your organization's jobs created in the window, with your plan's credit allowance. The totals are your organization's whoever asks. Calling this endpoint is free.
      *
      * @param {Pulse.GetUsageRequest} request
      * @param {UsageClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -7,7 +7,7 @@ import { ClassifyConfig } from "../../../../../../types/ClassifyConfig.js";
 
 export const UpdateConfigsRequest: core.serialization.Schema<
     serializers.classify.UpdateConfigsRequest.Raw,
-    Omit<Pulse.classify.UpdateConfigsRequest, "configId">
+    Omit<Pulse.classify.UpdateConfigsRequest, "configId" | "ifMatch">
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     config: ClassifyConfig.optional(),

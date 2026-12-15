@@ -201,6 +201,28 @@ describe("TablesClient", () => {
             .post("/tables")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tables.run({
+                parseId: "x",
+            });
+        }).rejects.toThrow(Pulse.UnprocessableEntityError);
+    });
+
+    test("run (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { parse_id: "x" };
+        const rawResponseBody = { type: "type", title: "title", status: 1, code: "code", retryable: true };
+
+        server
+            .mockEndpoint()
+            .post("/tables")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -212,7 +234,7 @@ describe("TablesClient", () => {
         }).rejects.toThrow(Pulse.InternalServerError);
     });
 
-    test("run (10)", async () => {
+    test("run (11)", async () => {
         const server = mockServerPool.createServer();
         const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
         const rawRequestBody = { parse_id: "x" };
@@ -257,6 +279,7 @@ describe("TablesClient", () => {
                 errors: [{ field: "field", issue: "issue" }],
                 resource: "resource",
                 reason: "reason",
+                provider: "provider",
                 parse_id: "parse_id",
                 extract_id: "extract_id",
                 split_id: "split_id",
@@ -310,6 +333,7 @@ describe("TablesClient", () => {
                 ],
                 resource: "resource",
                 reason: "reason",
+                provider: "provider",
                 parseId: "parse_id",
                 extractId: "extract_id",
                 splitId: "split_id",
@@ -450,6 +474,7 @@ describe("TablesClient", () => {
                 errors: [{ field: "field", issue: "issue" }],
                 resource: "resource",
                 reason: "reason",
+                provider: "provider",
                 parse_id: "parse_id",
                 extract_id: "extract_id",
                 split_id: "split_id",
@@ -509,6 +534,7 @@ describe("TablesClient", () => {
                 ],
                 resource: "resource",
                 reason: "reason",
+                provider: "provider",
                 parseId: "parse_id",
                 extractId: "extract_id",
                 splitId: "split_id",
@@ -879,6 +905,27 @@ describe("TablesClient", () => {
             .mockEndpoint()
             .get("/tables/tables_id/result")
             .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tables.getResult({
+                tablesId: "tables_id",
+            });
+        }).rejects.toThrow(Pulse.UnprocessableEntityError);
+    });
+
+    test("get_result (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { type: "type", title: "title", status: 1, code: "code", retryable: true };
+
+        server
+            .mockEndpoint()
+            .get("/tables/tables_id/result")
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -890,7 +937,7 @@ describe("TablesClient", () => {
         }).rejects.toThrow(Pulse.InternalServerError);
     });
 
-    test("get_result (9)", async () => {
+    test("get_result (10)", async () => {
         const server = mockServerPool.createServer();
         const client = new PulseClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
 

@@ -14,7 +14,7 @@ export interface ExtractConfig {
     inputSchema: Record<string, unknown>;
     /** `high` reads the parse more carefully, at an extra charge per page. */
     effort?: Pulse.ExtractConfigEffort;
-    /** `agentic` gives more reliable confidence scores, at an extra charge per page. It must be enabled for your organization. */
+    /** `agentic` gives more reliable confidence scores, at an extra charge per page. */
     confidence?: Pulse.ExtractConfigConfidence;
     /** `enriched` returns values with citations and confidence, `raw` returns the values alone, and `all` returns both. */
     format?: Pulse.ExtractConfigFormat;

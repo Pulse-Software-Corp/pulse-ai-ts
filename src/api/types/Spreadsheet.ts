@@ -10,7 +10,7 @@ export interface Spreadsheet {
     includeHidden?: Pulse.SpreadsheetIncludeHiddenItem[];
     /** Send `rows`, `columns` or both to drop empty but formatted ones past a sheet's last value. Some exported workbooks carry thousands of them. Kept cells keep their addresses. Applies to `.xlsx` and `.xlsm` files only. */
     trimEmpty?: Pulse.SpreadsheetTrimEmptyItem[];
-    /** Set to `true` to add each cell's underlying value as its `raw_value`, such as `1201.67` where `content` shows `$1,202`. */
+    /** Set to `true` to add each cell's underlying value as its `raw_value`, such as `1201.67` where `content` shows `$1,202`. The markdown then writes numbers as stored too; percentages and dates stay as shown. */
     rawValues?: boolean;
     /** Set to `true` to add each cell's formatting (font, fill, borders and alignment) as its `style`. */
     cellFormatting?: boolean;

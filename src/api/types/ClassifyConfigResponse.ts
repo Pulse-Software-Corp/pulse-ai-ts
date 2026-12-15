@@ -8,4 +8,8 @@ export interface ClassifyConfigResponse {
     config: Pulse.ClassifyConfig;
     createdAt: string;
     updatedAt: string;
+    /** Who saved the config: a member, or an API key and its member. */
+    createdBy?: Pulse.ClassifyConfigResponseCreatedBy;
+    /** This version of the config, sent as `If-Match` to change it. */
+    etag: string;
 }

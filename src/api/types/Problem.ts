@@ -30,6 +30,8 @@ export interface Problem {
     resource?: string;
     /** The cause within the code. */
     reason?: string;
+    /** The connected service the `file_url` is in: `microsoft`, `google`, `box` or `aws_s3`. */
+    provider?: string;
     /** The parse the request recorded. */
     parseId?: string;
     /** The extraction it recorded. */

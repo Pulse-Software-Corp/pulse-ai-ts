@@ -7,7 +7,7 @@ import { PipelineConfig } from "../../../../../../types/PipelineConfig.js";
 
 export const UpdateConfigsRequest: core.serialization.Schema<
     serializers.pipeline.UpdateConfigsRequest.Raw,
-    Omit<Pulse.pipeline.UpdateConfigsRequest, "configId">
+    Omit<Pulse.pipeline.UpdateConfigsRequest, "configId" | "ifMatch">
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     config: PipelineConfig.optional(),

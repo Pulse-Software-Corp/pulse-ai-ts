@@ -4,6 +4,7 @@ import type * as Pulse from "../../api/index.js";
 import * as core from "../../core/index.js";
 import type * as serializers from "../index.js";
 import { ChartsConfig } from "./ChartsConfig.js";
+import { ChartsConfigResponseCreatedBy } from "./ChartsConfigResponseCreatedBy.js";
 
 export const ChartsConfigResponse: core.serialization.ObjectSchema<
     serializers.ChartsConfigResponse.Raw,
@@ -14,6 +15,8 @@ export const ChartsConfigResponse: core.serialization.ObjectSchema<
     config: ChartsConfig,
     createdAt: core.serialization.property("created_at", core.serialization.string()),
     updatedAt: core.serialization.property("updated_at", core.serialization.string()),
+    createdBy: core.serialization.property("created_by", ChartsConfigResponseCreatedBy.optional()),
+    etag: core.serialization.string(),
 });
 
 export declare namespace ChartsConfigResponse {
@@ -23,5 +26,7 @@ export declare namespace ChartsConfigResponse {
         config: ChartsConfig.Raw;
         created_at: string;
         updated_at: string;
+        created_by?: ChartsConfigResponseCreatedBy.Raw | null;
+        etag: string;
     }
 }

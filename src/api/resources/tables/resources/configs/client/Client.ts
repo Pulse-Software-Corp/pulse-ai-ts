@@ -25,7 +25,7 @@ export class ConfigsClient {
     }
 
     /**
-     * List your organization's saved `/tables` configs, newest first.
+     * List your organization's saved `/tables` configs, or only the ones you saved when you aren't an admin, newest first.
      *
      * @param {ConfigsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -477,7 +477,7 @@ export class ConfigsClient {
     }
 
     /**
-     * Get one of your organization's saved `/tables` configs.
+     * Get a saved `/tables` config: any of your organization's, or one you saved when you aren't an admin.
      *
      * @param {Pulse.tables.GetConfigsRequest} request
      * @param {ConfigsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -633,7 +633,7 @@ export class ConfigsClient {
     }
 
     /**
-     * Delete a saved config. Its id is refused afterwards.
+     * Delete a saved config. Its id is refused afterwards. With `If-Match`, only the version it names is deleted.
      *
      * @param {Pulse.tables.DeleteConfigsRequest} request
      * @param {ConfigsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -642,6 +642,7 @@ export class ConfigsClient {
      * @throws {@link Pulse.UnauthorizedError}
      * @throws {@link Pulse.ForbiddenError}
      * @throws {@link Pulse.NotFoundError}
+     * @throws {@link Pulse.ConflictError}
      * @throws {@link Pulse.InternalServerError}
      * @throws {@link Pulse.ServiceUnavailableError}
      * @throws {@link errors.PulseError}
@@ -663,12 +664,13 @@ export class ConfigsClient {
         request: Pulse.tables.DeleteConfigsRequest,
         requestOptions?: ConfigsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Pulse.ConfigDeleteResponse>> {
-        const { configId } = request;
+        const { configId, ifMatch } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "If-Match": ifMatch,
                 "Pulse-Version": requestOptions?.pulseVersion ?? "2",
                 "X-Pulse-Source": requestOptions?.pulseSource ?? "sdk-typescript",
             }),
@@ -754,6 +756,17 @@ export class ConfigsClient {
                         }),
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new Pulse.ConflictError(
+                        serializers.Problem.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Pulse.InternalServerError(
                         serializers.Problem.parseOrThrow(_response.error.body, {
@@ -794,7 +807,7 @@ export class ConfigsClient {
     }
 
     /**
-     * Rename a saved config, replace its whole config, or both. An empty body changes nothing.
+     * Rename a saved config, replace its whole config, or both. An empty body changes nothing. With `If-Match`, only the version it names is changed.
      *
      * @param {Pulse.tables.UpdateConfigsRequest} request
      * @param {ConfigsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -803,6 +816,7 @@ export class ConfigsClient {
      * @throws {@link Pulse.UnauthorizedError}
      * @throws {@link Pulse.ForbiddenError}
      * @throws {@link Pulse.NotFoundError}
+     * @throws {@link Pulse.ConflictError}
      * @throws {@link Pulse.InternalServerError}
      * @throws {@link Pulse.ServiceUnavailableError}
      * @throws {@link errors.PulseError}
@@ -824,12 +838,13 @@ export class ConfigsClient {
         request: Pulse.tables.UpdateConfigsRequest,
         requestOptions?: ConfigsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Pulse.TableConfigResponse>> {
-        const { configId, ..._body } = request;
+        const { configId, ifMatch, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "If-Match": ifMatch,
                 "Pulse-Version": requestOptions?.pulseVersion ?? "2",
                 "X-Pulse-Source": requestOptions?.pulseSource ?? "sdk-typescript",
             }),
@@ -915,6 +930,17 @@ export class ConfigsClient {
                     );
                 case 404:
                     throw new Pulse.NotFoundError(
+                        serializers.Problem.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Pulse.ConflictError(
                         serializers.Problem.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,

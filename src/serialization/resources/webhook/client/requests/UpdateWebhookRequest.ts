@@ -3,13 +3,13 @@
 import type * as Pulse from "../../../../../api/index.js";
 import * as core from "../../../../../core/index.js";
 import type * as serializers from "../../../../index.js";
-import { UpdateWebhookRequestEventsItem } from "../../types/UpdateWebhookRequestEventsItem.js";
+import { WebhookEventName } from "../../../../types/WebhookEventName.js";
 
 export const UpdateWebhookRequest: core.serialization.Schema<
     serializers.UpdateWebhookRequest.Raw,
     Omit<Pulse.UpdateWebhookRequest, "webhookId">
 > = core.serialization.object({
-    events: core.serialization.list(UpdateWebhookRequestEventsItem).optional(),
+    events: core.serialization.list(WebhookEventName).optional(),
     enabled: core.serialization.boolean().optional(),
     description: core.serialization.string().optional(),
     headers: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
@@ -18,7 +18,7 @@ export const UpdateWebhookRequest: core.serialization.Schema<
 
 export declare namespace UpdateWebhookRequest {
     export interface Raw {
-        events?: UpdateWebhookRequestEventsItem.Raw[] | null;
+        events?: WebhookEventName.Raw[] | null;
         enabled?: boolean | null;
         description?: string | null;
         headers?: Record<string, string> | null;
